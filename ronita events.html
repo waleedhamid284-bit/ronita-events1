@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ronita Events creates refined weddings and memorable private celebrations.">
+  <title>Ronita Events | Thoughtful Celebrations</title>
+  <style>
+    :root {
+      --ink: #19211d;
+      --cream: #f7f4ed;
+      --sage: #87968d;
+      --gold: #b48a43;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--cream); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(247,244,237,.96); backdrop-filter: blur(10px); }
+    .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; max-width: 1180px; margin: auto; padding: 0 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .brand-text { font-family: Georgia, serif; font-size: 20px; letter-spacing: 3px; }
+    .brand-text span { display: block; color: var(--sage); font-family: Arial, sans-serif; font-size: 9px; letter-spacing: 7px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 12px; letter-spacing: .8px; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .button { border: 1px solid var(--gold); background: var(--gold); color: var(--white); padding: 13px 18px; transition: .25s ease; cursor: pointer; border-radius: 2px; }
+    .nav-cta:hover, .button:hover { background: var(--ink); border-color: var(--ink); }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 46% 54%; background: #dedfd7; overflow: hidden; }
+    .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; padding: 70px 24px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: 5px; text-transform: uppercase; font-weight: bold; margin-bottom: 22px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+    h1 { font-size: clamp(52px, 6.5vw, 82px); line-height: 1; margin: 0 0 28px; letter-spacing: -2px; }
+    h1 em { color: var(--gold); }
+    #hero-title { display: inline-block; animation: float-title 6s ease-in-out infinite; }
+    #story-title { display: inline-block; }
+    @keyframes float-title {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .hero-copy p { max-width: 470px; line-height: 1.8; font-size: 16px; margin: 0 0 32px; }
+    .hero-image { background: linear-gradient(135deg, rgba(25,33,29,.05), rgba(25,33,29,.15)), url("images/WhatsApp Image 2026-12-13 at 12.11.12 AM.jpeg") center/cover no-repeat; }
+    .intro { max-width: 1180px; margin: auto; padding: 100px 24px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 80px; align-items: center; }
+    .intro h2, .services h2, .contact h2 { font-size: clamp(42px, 5vw, 64px); line-height: 1.05; margin: 12px 0 24px; }
+    .intro-text p { line-height: 1.9; color: #59615d; }
+    .trust { background: var(--ink); color: white; padding: 70px 24px; }
+    .trust-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .trust-item { min-height: 150px; padding: 20px 44px; border-right: 1px solid rgba(255,255,255,.16); }
+    .trust-item:first-child { padding-left: 0; }
+    .trust-item:last-child { border-right: 0; }
+    .trust-item h3 { color: #dfc48e; font-size: 30px; margin: 0 0 12px; }
+    .trust-item p { margin: 0; line-height: 1.7; color: rgba(255,255,255,.72); }
+    .services { background: var(--white); padding: 100px 24px; }
+    .services-inner { max-width: 1180px; margin: auto; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+    .service-card { position: relative; min-height: 410px; overflow: hidden; color: white; transition: transform .35s ease, box-shadow .35s ease; }
+    .service-card:hover, .service-card:focus-within { transform: translateY(-8px) scale(1.015); box-shadow: 0 18px 38px rgba(25,33,29,.18); z-index: 2; }
+    .service-card:nth-child(1) { background: url("images/WhatsApp Image 2026-12-13 at 12.11.09 AM.jpeg") center/cover; }
+    .service-card:nth-child(2) { background: url("images/WhatsApp Image 2026-12-13 at 12.11.10 AM.jpeg") center/cover; }
+    .service-card:nth-child(3) { background: url("images/WhatsApp Image 2026-12-13 at 12.11.11 AM.jpeg") center/cover; }
+    .service-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(15,20,17,.78)); }
+    .service-card div { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 28px; }
+    .service-card h3 { font-size: 28px; margin: 0 0 8px; }
+    .service-card p { margin: 0; font-size: 14px; line-height: 1.6; opacity: .85; }
+    .gallery { max-width: 1180px; margin: auto; padding: 100px 24px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 42px; }
+    .gallery-item { grid-column: span 2; border: 0; padding: 0; background: none; height: 340px; overflow: hidden; cursor: zoom-in; }
+    .gallery-item:nth-child(4) { grid-column: 2 / span 2; }
+    .gallery-item:nth-child(5) { grid-column: 4 / span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-modal { position: fixed; z-index: 100; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(10,14,12,.92); padding: 40px; }
+    .gallery-modal.open { display: flex; }
+    .gallery-modal img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
+    .gallery-close { position: absolute; top: 22px; right: 28px; border: 0; background: none; color: white; font-size: 34px; cursor: pointer; }
+    .contact { max-width: 1180px; margin: auto; padding: 100px 24px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; }
+    .contact-copy { padding-top: 20px; }
+    .contact-copy p { line-height: 1.8; color: #59615d; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .contact-link { display: inline-block; border: 1px solid #c9c5ba; padding: 11px 14px; font-size: 12px; letter-spacing: .5px; }
+    .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+    .booking-note { grid-column: 1/-1; font-size: 12px; line-height: 1.75; color: #69716d; border-top: 1px solid #ddd8cd; padding-top: 18px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+    input, textarea, select { width: 100%; border: 0; border-bottom: 1px solid #c9c5ba; background: transparent; padding: 12px 4px; font: 15px Arial, sans-serif; color: var(--ink); outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    .full { grid-column: 1 / -1; }
+    textarea { resize: vertical; min-height: 90px; }
+    form .button { justify-self: start; margin-top: 8px; }
+    .success { grid-column: 1/-1; color: #58705f; display: none; }
+    footer { background: var(--ink); color: white; padding: 38px 24px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .menu-button { display: none; border: 0; background: none; font-size: 24px; }
+    .language-switch { border: 1px solid #c9c5ba; background: transparent; color: var(--ink); width: 46px; height: 38px; cursor: pointer; font-size: 12px; }
+    .language-switch:hover { border-color: var(--gold); color: var(--gold); }
+    .js .intro, .js .trust, .js .services-inner, .js .gallery, .js .contact { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal-visible { opacity: 1; transform: translateY(0); }
+    body[dir="rtl"] { font-family: Tahoma, Arial, sans-serif; }
+    body[dir="rtl"] .hero-copy { align-items: flex-start; }
+    body[dir="rtl"] .nav-links { direction: rtl; }
+    body[dir="rtl"] .intro, body[dir="rtl"] .contact { direction: rtl; }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-title { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+    @media (max-width: 800px) {
+      .nav { height: 72px; }
+      .nav-links { display: none; position: absolute; z-index: 10; top: 72px; left: 0; right: 0; background: var(--cream); padding: 24px; flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .menu-button { display: block; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 490px; padding: 60px 24px; }
+      .hero-image { height: 430px; }
+      .intro, .contact { grid-template-columns: 1fr; gap: 30px; padding-top: 70px; padding-bottom: 70px; }
+      .trust-inner { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); padding: 28px 0; }
+      .trust-item:last-child { border-bottom: 0; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 360px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { grid-column: 1; }
+      .gallery-item:nth-child(4), .gallery-item:nth-child(5) { grid-column: 1; }
+      .gallery-item { height: 380px; }
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Ronita Events home">
+        <img src="images/Screenshot 2026-12-12 190620.png" alt="Ronita Events logo">
+        <div class="brand-text">RONITA<span>EVENTS</span></div>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a id="nav-about" href="#about">About</a>
+        <a id="nav-services" href="#services">Services</a>
+        <a id="nav-gallery" href="#gallery">Gallery</a>
+        <a id="nav-contact" href="#contact" class="nav-cta">Plan an Event</a>
+        <a id="nav-whatsapp" href="https://wa.me/971567117224" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+        <button class="language-switch" id="language-switch" type="button" aria-label="Switch to Arabic">AR</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow" id="hero-eyebrow">Elegant & thoughtfully curated</div>
+        <h1 id="hero-title">Moments that <em>linger.</em></h1>
+        <p id="hero-text">Ronita Events creates distinctive celebrations with thoughtful details, effortless planning, and a sense of genuine beauty.</p>
+        <div><a class="button" id="hero-button" href="#contact">Begin your celebration</a></div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Elegant event celebration"></div>
+    </section>
+
+    <section class="intro" id="about">
+      <div>
+        <div class="eyebrow" id="story-eyebrow">Our story</div>
+        <h2 id="story-title">Celebrations with soul</h2>
+      </div>
+      <div class="intro-text">
+        <p id="story-text-1">We believe the most memorable events feel personal. Every table, texture, flower, and moment is considered to reflect the people at the heart of it.</p>
+        <p id="story-text-2">From intimate gatherings to grand occasions, our approach brings calm direction and creative detail to every stage of the experience.</p>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Ronita Events qualities">
+      <div class="trust-inner">
+        <article class="trust-item">
+          <h3 id="trust-one-title">Personal</h3>
+          <p id="trust-one-text">Every celebration is designed around your story, style, and priorities.</p>
+        </article>
+        <article class="trust-item">
+          <h3 id="trust-two-title">Detailed</h3>
+          <p id="trust-two-text">Thoughtful coordination keeps every visual and every moment aligned.</p>
+        </article>
+        <article class="trust-item">
+          <h3 id="trust-three-title">Licensed</h3>
+          <p id="trust-three-text">Ronita Events is licensed by the Department of Economic Development.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="services-inner">
+        <div class="eyebrow" id="services-eyebrow">What we create</div>
+        <h2 id="services-title">Made for meaningful moments</h2>
+        <div class="service-grid">
+          <article class="service-card"><div><h3 id="weddings-title">Weddings</h3><p id="weddings-text">Romantic celebrations shaped around your story.</p></div></article>
+          <article class="service-card"><div><h3 id="private-title">Private Events</h3><p id="private-text">Beautifully detailed gatherings for every milestone.</p></div></article>
+          <article class="service-card"><div><h3 id="corporate-title">Corporate</h3><p id="corporate-text">Refined experiences that bring people together.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="eyebrow" id="gallery-eyebrow">Ronita moments</div>
+      <h2 id="gallery-title">Our celebrations</h2>
+      <div class="gallery-grid">
+        <button class="gallery-item" type="button" aria-label="Open Ronita Events photo 1">
+          <img src="images/WhatsApp Image 2026-12-13 at 12.11.08 AM.jpeg" alt="Ronita Events celebration" loading="lazy">
+        </button>
+        <button class="gallery-item" type="button" aria-label="Open Ronita Events photo 2">
+          <img src="images/WhatsApp Image 2026-12-13 at 12.11.09 AM.jpeg" alt="Ronita Events event decoration" loading="lazy">
+        </button>
+        <button class="gallery-item" type="button" aria-label="Open Ronita Events photo 3">
+          <img src="images/WhatsApp Image 2026-12-13 at 12.11.10 AM.jpeg" alt="Ronita Events floral setup" loading="lazy">
+        </button>
+        <button class="gallery-item" type="button" aria-label="Open Ronita Events photo 4">
+          <img src="images/WhatsApp Image 2026-12-13 at 12.11.11 AM.jpeg" alt="Ronita Events welcome setup" loading="lazy">
+        </button>
+        <button class="gallery-item" type="button" aria-label="Open Ronita Events photo 5">
+          <img src="images/WhatsApp Image 2026-12-13 at 12.11.12 AM.jpeg" alt="Ronita Events blue and white floral setup" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <div class="gallery-modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
+      <button class="gallery-close" id="gallery-close" type="button" aria-label="Close photo preview">×</button>
+      <img id="gallery-preview" src="" alt="Expanded Ronita Events photo">
+    </div>
+
+    <section class="contact" id="contact">
+      <div class="contact-copy">
+        <div class="eyebrow" id="contact-eyebrow">Start a conversation</div>
+        <h2 id="contact-title">Let's create something special.</h2>
+        <p id="contact-text">Tell us a little about your occasion and our team will be in touch.</p>
+        <p id="license-text"><strong>مرخصة من التنمية الاقتصادية</strong></p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://instagram.com/ronita.events?igshid=1uq6g78el5tqh" target="_blank" rel="noopener">Instagram</a>
+          <a class="contact-link" href="https://www.facebook.com/ronita.events/" target="_blank" rel="noopener">Facebook</a>
+          <a class="contact-link" href="https://www.threads.com/@ronita.events" target="_blank" rel="noopener">Threads</a>
+          <a class="contact-link" href="https://wa.me/971567117224" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <form id="event-form">
+        <div><label id="name-label" for="name">Your name</label><input id="name" name="name" type="text" required></div>
+        <div><label id="email-label" for="email">Email address</label><input id="email" name="email" type="email" required></div>
+        <div><label id="event-label" for="event">Event type</label><select id="event" name="event"><option id="wedding-option">Wedding</option><option id="private-option">Private event</option><option id="corporate-option">Corporate event</option></select></div>
+        <div><label id="date-label" for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+        <div class="full"><label id="message-label" for="message">Tell us about your event</label><textarea id="message" name="message"></textarea></div>
+        <button class="button" id="submit-button" type="submit">Send inquiry</button>
+        <p class="success" id="form-success">Thank you. Your inquiry has been received.</p>
+        <div class="booking-note" id="booking-note" dir="rtl" lang="ar">
+          لن يتم تأكيد الحجز إلا بعد إرسال عربون عن طريق الحساب البنكي المعتمد لدى الشركة.<br>
+          طريقة دفع جميع المبالغ تكون فقط عن طريق الحساب البنكي وذلك لضمان حق الطرفين.<br>
+          العربون غير مسترد في حالة الإلغاء من طرف العميل.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><div>© 2026 Ronita Events</div><div id="footer-tagline">Thoughtfully created celebrations</div></div></footer>
+  <script>
+    document.documentElement.classList.add("js");
+    const languageSwitch = document.getElementById("language-switch");
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+
+    const translations = {
+      ar: {
+        "nav-about": "من نحن", "nav-services": "خدماتنا", "nav-gallery": "معرض الصور", "nav-contact": "احجز مناسبتك",
+        "nav-whatsapp": "واتساب",
+        "hero-eyebrow": "أناقة وتفاصيل مدروسة", "hero-title": "لحظات <em>تبقى.</em>",
+        "hero-text": "تصنع رونيتا إيفنتس احتفالات مميزة بتفاصيل مدروسة وتخطيط سلس وجمال حقيقي.",
+        "hero-button": "ابدئي احتفالك",
+        "story-eyebrow": "قصتنا", "story-title": "احتفالات تحمل روحًا",
+        "story-text-1": "نؤمن أن أجمل المناسبات هي التي تعكس شخصيتها. نختار كل طاولة وملمس ووردة ولحظة لتجسد أصحاب المناسبة.",
+        "story-text-2": "من التجمعات الصغيرة إلى المناسبات الكبيرة، نقدم توجيهًا هادئًا وإبداعًا في كل مرحلة.",
+        "trust-one-title": "شخصية", "trust-one-text": "كل احتفال يُصمم حول قصتك وأسلوبك وأولوياتك.",
+        "trust-two-title": "مدروسة", "trust-two-text": "تنسيق دقيق يضمن انسجام كل التفاصيل وكل اللحظات.",
+        "trust-three-title": "مرخصة", "trust-three-text": "رونيتا إيفنتس مرخصة من دائرة التنمية الاقتصادية.",
+        "services-eyebrow": "ما نصنعه", "services-title": "للحظات ذات المعنى",
+        "gallery-eyebrow": "لحظات رونيتا", "gallery-title": "احتفالاتنا",
+        "weddings-title": "حفلات الزفاف", "weddings-text": "احتفالات رومانسية نرسمها حول قصتك.",
+        "private-title": "المناسبات الخاصة", "private-text": "تجمعات مميزة بتفاصيل جميلة لكل مناسبات الحياة.",
+        "corporate-title": "المناسبات للشركات", "corporate-text": "تجارب راقية تجمع الأشخاص معًا.",
+        "contact-eyebrow": "ابدأ المحادثة", "contact-title": "لنصنع شيئًا مميزًا.",
+        "contact-text": "أخبرينا قليلًا عن مناسبتك وسيتواصل معك فريقنا.",
+        "license-text": "<strong>مرخصة من التنمية الاقتصادية</strong>",
+        "name-label": "الاسم", "email-label": "البريد الإلكتروني", "event-label": "نوع المناسبة", "date-label": "التاريخ المفضل", "message-label": "أخبرينا عن مناسبتك",
+        "wedding-option": "حفل زفاف", "private-option": "مناسبة خاصة", "corporate-option": "مناسبة لشركة",
+        "submit-button": "إرسال الاستفسار", "form-success": "شكرًا لك. تم استلام استفسارك.",
+        "footer-tagline": "احتفالات صُنعت بعناية",
+        "booking-note": "لن يتم تأكيد الحجز إلا بعد إرسال عربون عن طريق الحساب البنكي المعتمد لدى الشركة.<br>طريقة دفع جميع المبالغ تكون فقط عن طريق الحساب البنكي وذلك لضمان حق الطرفين.<br>العربون غير مسترد في حالة الإلغاء من طرف العميل."
+      },
+      en: {
+        "nav-about": "About", "nav-services": "Services", "nav-gallery": "Gallery", "nav-contact": "Plan an Event",
+        "nav-whatsapp": "WhatsApp",
+        "hero-eyebrow": "Elegant & thoughtfully curated", "hero-title": "Moments that <em>linger.</em>",
+        "hero-text": "Ronita Events creates distinctive celebrations with thoughtful details, effortless planning, and a sense of genuine beauty.",
+        "hero-button": "Begin your celebration",
+        "story-eyebrow": "Our story", "story-title": "Celebrations with soul",
+        "story-text-1": "We believe the most memorable events feel personal. Every table, texture, flower, and moment is considered to reflect the people at the heart of it.",
+        "story-text-2": "From intimate gatherings to grand occasions, our approach brings calm direction and creative detail to every stage of the experience.",
+        "trust-one-title": "Personal", "trust-one-text": "Every celebration is designed around your story, style, and priorities.",
+        "trust-two-title": "Detailed", "trust-two-text": "Thoughtful coordination keeps every visual and every moment aligned.",
+        "trust-three-title": "Licensed", "trust-three-text": "Ronita Events is licensed by the Department of Economic Development.",
+        "services-eyebrow": "What we create", "services-title": "Made for meaningful moments",
+        "gallery-eyebrow": "Ronita moments", "gallery-title": "Our celebrations",
+        "weddings-title": "Weddings", "weddings-text": "Romantic celebrations shaped around your story.",
+        "private-title": "Private Events", "private-text": "Beautifully detailed gatherings for every milestone.",
+        "corporate-title": "Corporate", "corporate-text": "Refined experiences that bring people together.",
+        "contact-eyebrow": "Start a conversation", "contact-title": "Let's create something special.",
+        "contact-text": "Tell us a little about your occasion and our team will be in touch.",
+        "license-text": "<strong>Licensed by the Department of Economic Development</strong>",
+        "name-label": "Your name", "email-label": "Email address", "event-label": "Event type", "date-label": "Preferred date", "message-label": "Tell us about your event",
+        "wedding-option": "Wedding", "private-option": "Private event", "corporate-option": "Corporate event",
+        "submit-button": "Send inquiry", "form-success": "Thank you. Your inquiry has been received.",
+        "footer-tagline": "Thoughtfully created celebrations",
+        "booking-note": "A booking is confirmed only after a deposit is sent through the company's approved bank account.<br>All payments must be made only through the bank account to protect both parties.<br>The deposit is non-refundable if the client cancels."
+      }
+    };
+
+    function setLanguage(language) {
+      const isArabic = language === "ar";
+      document.documentElement.lang = language;
+      document.body.dir = isArabic ? "rtl" : "ltr";
+      const copy = translations[language];
+      Object.entries(copy).forEach(([id, text]) => {
+        const element = document.getElementById(id);
+        if (element) element.innerHTML = text;
+      });
+      languageSwitch.textContent = isArabic ? "EN" : "AR";
+      languageSwitch.setAttribute("aria-label", isArabic ? "Switch to English" : "Switch to Arabic");
+      localStorage.setItem("ronita-language", language);
+    }
+
+    languageSwitch.addEventListener("click", () => {
+      setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+    });
+    setLanguage(localStorage.getItem("ronita-language") || "en");
+
+    const revealTargets = document.querySelectorAll(".intro, .trust, .services-inner, .gallery, .contact");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach(target => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach(target => target.classList.add("reveal-visible"));
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+    const galleryModal = document.getElementById("gallery-modal");
+    const galleryPreview = document.getElementById("gallery-preview");
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        galleryPreview.src = item.querySelector("img").src;
+        galleryPreview.alt = item.querySelector("img").alt;
+        galleryModal.classList.add("open");
+      });
+    });
+    function closeGallery() {
+      galleryModal.classList.remove("open");
+      galleryPreview.src = "";
+    }
+    document.getElementById("gallery-close").addEventListener("click", closeGallery);
+    galleryModal.addEventListener("click", event => {
+      if (event.target === galleryModal) closeGallery();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeGallery();
+    });
+    document.getElementById("event-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const isArabic = document.documentElement.lang === "ar";
+      const message = isArabic ? [
+        "مرحبًا رونيتا إيفنتس،",
+        "",
+        "أرغب في تقديم استفسار.",
+        "الاسم: " + form.get("name"),
+        "البريد الإلكتروني: " + form.get("email"),
+        "نوع المناسبة: " + form.get("event"),
+        "التاريخ المفضل: " + (form.get("date") || "غير محدد"),
+        "التفاصيل: " + (form.get("message") || "غير محدد")
+      ].join("\n") : [
+        "Hello Ronita Events,",
+        "",
+        "I would like to make an inquiry.",
+        "Name: " + form.get("name"),
+        "Email: " + form.get("email"),
+        "Event type: " + form.get("event"),
+        "Preferred date: " + (form.get("date") || "Not specified"),
+        "Details: " + (form.get("message") || "Not specified")
+      ].join("\n");
+      document.getElementById("form-success").style.display = "block";
+      event.target.reset();
+      window.open("https://wa.me/971567117224?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
